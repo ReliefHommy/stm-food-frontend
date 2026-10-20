@@ -43,8 +43,6 @@ export default function LandingPage() {
                      </div>
       <LandingFooter/>
 
-  
-    </div>
     </main>
     
   );
