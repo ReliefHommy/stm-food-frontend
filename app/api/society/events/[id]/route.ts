@@ -6,7 +6,7 @@ export async function GET(
 ) {
   const { id } = await context.params;
 
-  const url = `https://society-somtam-backend.onrender.com/api/society/events/${id}`;
+  const url = `https://api.somtammarket.com${id}`;
 
   try {
     const res = await fetch(url, { cache: "no-store" });

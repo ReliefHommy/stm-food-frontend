@@ -10,7 +10,6 @@ import { User } from 'lucide-react';
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href: '/events', label: 'Events' },
   { href: '/about', label: 'About' },
 
 ];

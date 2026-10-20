@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 export async function GET() {
-  const url = "https://society-somtam-backend.onrender.com/api/society/locations";
+  const url = "https://api.somtammarket.com";
 
   try {
     const res = await fetch(url, { cache: "no-store" });

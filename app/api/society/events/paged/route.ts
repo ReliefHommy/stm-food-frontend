@@ -22,7 +22,7 @@ export async function GET(request: Request) {
   if (upcoming_only) backendParams.set("upcoming_only", upcoming_only);
   if (ids) backendParams.set("ids", ids);
 
-  const backendUrl = `https://society-somtam-backend.onrender.com/api/society/events/paged?${backendParams.toString()}`;
+  const backendUrl = `https://api.somtammarket.com${backendParams.toString()}`;
 
   try {
     const res = await fetch(backendUrl, { cache: "no-store" });

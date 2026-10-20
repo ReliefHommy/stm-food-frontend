@@ -3,8 +3,6 @@ import { Bitter, Noto_Sans_Thai, Work_Sans } from 'next/font/google';
 import LandingNav from '../components/landing/LandingNav';
 import LandingFooter from '../components/landing/LandingFooter';
 import HeroEvents from '../components/event/HeroEvent';
-import EventContentFeed from '../components/event/EventContentFeed';
-import FeaturedThisWeek from '../components/event/FeaturedThisWeek';
 import ValueProps from '../components/landing/ValueProps';
 import HowItWorks from '../components/landing/HowItWorks';
 
@@ -41,11 +39,7 @@ export default function LandingPage() {
       <HeroEvents/>
           <ValueProps />
             <HowItWorks />
-      <FeaturedThisWeek/>
-          <div className="space-y-8">
-            <EventContentFeed
-  title="All Events in EU Locations" 
-/>
+
                      </div>
       <LandingFooter/>
 
