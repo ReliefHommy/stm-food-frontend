@@ -1,6 +1,8 @@
 //app/layout.tsx
 
 
+
+
 import CookieNotice from '@/components/CookieNotice';
 import { CartProvider } from './context/CartContext';
 import './globals.css';
