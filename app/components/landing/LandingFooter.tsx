@@ -18,16 +18,16 @@ export default function LandingFooter() {
         </div>
 
         <div>
-          <h4 className="font-body text-sm font-semibold text-charcoal mb-4">อีเวนท์</h4>
+          <h4 className="font-body text-sm font-semibold text-charcoal mb-4">STM Market</h4>
           <ul className="space-y-2.5">
             <li>
-              <Link href="/" className="font-body text-sm text-charcoal-soft hover:text-charcoal">
-                Event & Promotion
+              <Link href="/about" className="font-body text-sm text-charcoal-soft hover:text-charcoal">
+                About STM Market
               </Link>
             </li>
             <li>
-              <Link href="/login" className="font-body text-sm text-charcoal-soft hover:text-charcoal">
-                สมัครเข้าใช้งานอีเวนท์
+              <Link href="/privacy" className="font-body text-sm text-charcoal-soft hover:text-charcoal">
+               Privacy Policy
               </Link>
             </li>
           </ul>

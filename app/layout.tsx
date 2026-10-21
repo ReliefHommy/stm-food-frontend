@@ -1,6 +1,7 @@
 //app/layout.tsx
 
 
+import CookieNotice from '@/components/CookieNotice';
 import { CartProvider } from './context/CartContext';
 import './globals.css';
 
@@ -23,9 +24,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                <main className="flex-grow">
 
 </main>
+ <CookieNotice />
 
        <CartProvider>{children}</CartProvider>
-       
         </body>
     </html>
   );
