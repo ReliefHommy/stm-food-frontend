@@ -9,11 +9,34 @@ import './globals.css';
 
 export const metadata = {
   title: {
-    default: 'Somtam Market | Fresh Food & Authentic Flavors',
+    default: 'Somtam Market | Play & Learn Thai Culture, Language & Business',
     template: '%s | Somtam Market'
   },
-  description: 'Explore the vibrant food marketplace at Somtam Market. Order fresh local dishes, browse vendor menus, and experience the best of Thai cuisine.',
-  keywords: ['Somtam Market', 'Food Delivery', 'Thai Food', 'Online Marketplace', 'STM Food'],
+  description: 'Play free browser-based mini-games to learn Thai culture, food, and wellness, plus interactive Thai Swedish language, Swedish business, and accounting games. No downloads required.',
+  keywords: ['Somtam Market',
+    'browser games',
+    'learn through play',
+    'Thai culture games',
+    'Thai food game',
+    'Thai wellness',
+    'Thai Swedish language game',
+    'learn Swedish business',
+    'accounting game',
+    'edutainment hub',],
+    openGraph: {
+    title: 'Somtam Market | Play & Learn Thai Culture, Language & Business',
+    description:
+      'Explore free browser games blending Thai culture, food, and wellness with Thai Swedish language, Swedish business, and accounting fundamentals.',
+    url: 'https://www.somtammarket.com',
+    siteName: 'Somtam Market',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Somtam Market | Cultural & Learning Browser Game Hub',
+    description:
+      'Play cozy mini-games to master Thai food & wellness, Thai Swedish language, Swedish business, and accounting.',
+  },
 };
 
 
