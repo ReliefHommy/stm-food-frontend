@@ -4,7 +4,8 @@ import { Bitter, Noto_Sans_Thai, Work_Sans } from 'next/font/google';
 import LandingNav from './components/landing/LandingNav';
 import Hero from './components/landing/Hero';
 import LandingFooter from './components/landing/LandingFooter';
-import ExploreGrid from './components/explore/ExploreGrid';
+import GameGrid from './components/landing/GameGrid';
+
 
 const bitter = Bitter({
   subsets: ['latin'],
@@ -34,7 +35,8 @@ export default function LandingPage() {
     >
       <LandingNav />
       <Hero />
-   <ExploreGrid />
+      
+<GameGrid />
       <LandingFooter />
     </div>
   );

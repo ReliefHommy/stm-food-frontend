@@ -5,13 +5,13 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { MenuIcon, CloseIcon,  } from './icons';
+import { MenuIcon, CloseIcon } from './icons';
 import { User } from 'lucide-react';
 
 const navLinks = [
   { href: '/', label: 'Home' },
+  { href: '/#explore', label: 'Games' },
   { href: '/about', label: 'About' },
-
 ];
 
 export default function LandingNav() {
@@ -19,10 +19,16 @@ export default function LandingNav() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 bg-[#422646]-50 border-b border-hairline">
+    <header className="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b border-hairline">
       <div className="max-w-6xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 text-charcoal">
-          <Image src="/society_logo.png" alt="somtam_society" width={180} height={180} className="h-10 w-auto" />
+          <Image
+            src="/society_logo.png"
+            alt="Somtam Market"
+            width={180}
+            height={180}
+            className="h-10 w-auto"
+          />
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">
@@ -34,19 +40,29 @@ export default function LandingNav() {
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
                 className={`font-body text-sm transition-colors ${
-                  active ? 'text-[#422646] font-medium' : 'text-charcoal-soft hover:text-charcoal'
+                  active
+                    ? 'text-[#422646] font-medium'
+                    : 'text-charcoal-soft hover:text-charcoal'
                 }`}
               >
                 {link.label}
               </Link>
             );
           })}
+
+          <Link
+            href="/#hero-game"
+            className="font-body text-sm font-medium bg-[#422646] hover:bg-[#422646]/90 text-white px-4 py-2 rounded-full transition-colors"
+          >
+            Play Now
+          </Link>
+
           <Link
             href="/login"
-            className="font-body text-sm font-medium bg-[#422646] hover:bg-[#422646]-hover text-white px-5 py-2.5 rounded-full transition-colors"
+            aria-label="Account login"
+            className="font-body text-sm font-medium text-[#422646] hover:bg-[#422646]/10 p-2 rounded-full transition-colors"
           >
-          <User />
-        
+            <User className="w-4 h-4" />
           </Link>
         </nav>
 
@@ -70,18 +86,27 @@ export default function LandingNav() {
                 href={link.href}
                 onClick={() => setOpen(false)}
                 aria-current={active ? 'page' : undefined}
-                className={`font-body text-sm ${active ? 'text-[#422646] font-medium' : 'text-charcoal-soft'}`}
+                className={`font-body text-sm ${
+                  active ? 'text-[#422646] font-medium' : 'text-charcoal-soft'
+                }`}
               >
                 {link.label}
               </Link>
             );
           })}
           <Link
-            href="/events"
+            href="/#hero-game"
             onClick={() => setOpen(false)}
             className="font-body text-sm font-medium bg-[#422646] text-white px-5 py-2.5 rounded-full text-center"
           >
-            Explore
+            Play Now
+          </Link>
+          <Link
+            href="/login"
+            onClick={() => setOpen(false)}
+            className="font-body text-sm text-charcoal-soft text-center"
+          >
+            Sign In
           </Link>
         </div>
       )}
