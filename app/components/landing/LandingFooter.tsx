@@ -9,12 +9,33 @@ import { ArrowRight, Check } from 'lucide-react';
 export default function LandingFooter() {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  function handleNotify(e: FormEvent<HTMLFormElement>) {
+  async function handleNotify(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!email.trim()) return;
-    setSubmitted(true);
-    setEmail('');
+    if (!email.trim() || sending) return;
+    setSending(true);
+    setError(null);
+
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        setError(data?.error ?? 'Signup failed. Please try again.');
+        return;
+      }
+      setSubmitted(true);
+      setEmail('');
+    } catch {
+      setError('Signup failed. Please try again.');
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -41,30 +62,37 @@ export default function LandingFooter() {
               You&apos;re on the launch list.
             </div>
           ) : (
-            <form
-              onSubmit={handleNotify}
-              className="flex w-full md:w-auto max-w-md gap-2"
-            >
-              <label htmlFor="notify-email" className="sr-only">
-                Email address
-              </label>
-              <input
-                id="notify-email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="flex-1 min-w-0 rounded-full border border-hairline bg-white px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal-soft/70 focus:outline-none focus:border-[#422646]"
-              />
-              <button
-                type="submit"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#422646] hover:bg-[#422646]/90 text-white px-5 py-2.5 text-sm font-medium transition-colors shrink-0"
-              >
-                Notify Me
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </form>
+            <div className="w-full md:w-auto max-w-md space-y-2">
+              <form onSubmit={handleNotify} className="flex gap-2">
+                <label htmlFor="notify-email" className="sr-only">
+                  Email address
+                </label>
+                <input
+                  id="notify-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={error ? 'notify-error' : undefined}
+                  className="flex-1 min-w-0 rounded-full border border-hairline bg-white px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal-soft/70 focus:outline-none focus:border-[#422646]"
+                />
+                <button
+                  type="submit"
+                  disabled={sending}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#422646] hover:bg-[#422646]/90 disabled:opacity-60 text-white px-5 py-2.5 text-sm font-medium transition-colors shrink-0"
+                >
+                  {sending ? 'Sending…' : 'Notify Me'}
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </form>
+              {error && (
+                <p id="notify-error" role="alert" className="px-4 text-xs text-terracotta">
+                  {error}
+                </p>
+              )}
+            </div>
           )}
         </div>
       </div>
